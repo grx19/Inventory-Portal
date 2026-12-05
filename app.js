@@ -1,4 +1,10 @@
 const STORAGE_KEY = "jt_operations_portal_v1";
+const SUPABASE_URL = "https://supabase.com/dashboard/project/wkbslibefpxfdmgosisd/settings/api-keys";
+const SUPABASE_KEY = "sb_publishable_Cff_5gsJ1Cafxc74mfQ_EQ_aEvgj4H4";
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const DEMO_USERS = [
   { username: "employee", password: "employee123", name: "employee", role: "employee" },
   { username: "employer", password: "admin123", name: "employer", role: "employer" }
@@ -15,6 +21,51 @@ const seedData = {
     { id: 3, order: "JT-10491", material: "Packaging Foam Sheet", size: "48 × 96 × 1 in", employee: "Sam Patel", status: "pending", created: "2026-12-04" }
   ]
 };
+async function addMaterial() {
+  const { data, error } = await db
+    .from("inventory_items")
+    .insert({
+      description: "Steel plate",
+      size: "10mm",
+      location: "Warehouse A",
+      quantity: 50
+    });
+
+  if (error) {
+    console.error(error);
+    alert("Could not save inventory");
+    return;
+  }
+
+  alert("Material saved!");
+}
+async function getInventory() {
+  const { data, error } = await db
+    .from("inventory_items")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    return [];
+  }
+
+  return data;
+}
+async function updateQuantity(id, quantity) {
+  const { error } = await db
+    .from("inventory_items")
+    .update({ quantity })
+    .eq("id", id);
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  console.log("Quantity updated");
+}
+
 let state = loadState();
 let currentUser = null;
 let currentPage = "assignments";
