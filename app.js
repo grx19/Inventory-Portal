@@ -1,15 +1,4 @@
 const STORAGE_KEY = "jt_operations_portal_v1";
-<<<<<<< HEAD
-const SUPABASE_URL = "https://supabase.com/dashboard/project/wkbslibefpxfdmgosisd/settings/api-keys";
-const SUPABASE_KEY = "sb_publishable_Cff_5gsJ1Cafxc74mfQ_EQ_aEvgj4H4";
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  
-  
-);
-=======
->>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 const DEMO_USERS = [
   { username: "employee", password: "employee123", name: "employee", role: "employee" },
   { username: "employer", password: "admin123", name: "employer", role: "employer" }
@@ -26,54 +15,6 @@ const seedData = {
     { id: 3, order: "JT-10491", material: "Packaging Foam Sheet", size: "48 × 96 × 1 in", employee: "Sam Patel", status: "pending", created: "2026-12-04" }
   ]
 };
-<<<<<<< HEAD
-async function addMaterial() {
-  const { data, error } = await db
-    .from("inventory_items")
-    .insert({
-      description: "Steel plate",
-      size: "10mm",
-      location: "Warehouse A",
-      quantity: 50
-    });
-
-  if (error) {
-    console.error(error);
-    alert("Could not save inventory");
-    return;
-  }
-
-  alert("Material saved!");
-}
-async function getInventory() {
-  const { data, error } = await db
-    .from("inventory_items")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error(error);
-    return [];
-  }
-
-  return data;
-}
-async function updateQuantity(id, quantity) {
-  const { error } = await db
-    .from("inventory_items")
-    .update({ quantity })
-    .eq("id", id);
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  console.log("Quantity updated");
-}
-
-=======
->>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 let state = loadState();
 let currentUser = null;
 let currentPage = "assignments";
@@ -216,9 +157,6 @@ function renderInventory() {
   bindInventoryDelete();
 }
 function inventoryRows(items) {
-<<<<<<< HEAD
-  return items.length ? items.map(i=>`<tr><td class="material-name">${escapeHtml(i.material)}</td><td>${escapeHtml(i.size)}</td><td>${escapeHtml(i.location)}</td><td><strong>${escapeHtml(i.quantity)}</strong></td><td><span class="sub-cell">In stock</span></td><td><button class="action-btn delete-btn" data-delete-inventory="${i.id}">Delete</button></td></tr>`).join("") : `<tr><td colspan="6" class="table-empty">No matching inventory records found.</td></tr>`;
-=======
   return items.length ? items.map(i=>`<tr>
     <td class="material-name">${escapeHtml(i.material)}</td>
     <td>${escapeHtml(i.size)}</td>
@@ -231,7 +169,6 @@ function inventoryRows(items) {
     <td><span class="sub-cell">In stock</span></td>
     <td><button class="action-btn delete-btn" data-delete-inventory="${i.id}">Delete</button></td>
   </tr>`).join("") : `<tr><td colspan="6" class="table-empty">No matching inventory records found.</td></tr>`;
->>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 }
 function bindInventoryDelete() {
   document.querySelectorAll("[data-delete-inventory]").forEach(btn => btn.addEventListener("click", () => {
@@ -244,8 +181,6 @@ function bindInventoryDelete() {
     renderInventory();
     showToast("Material deleted from inventory.");
   }));
-<<<<<<< HEAD
-=======
 
   document.querySelectorAll("[data-quantity-increase], [data-quantity-decrease]").forEach(btn => btn.addEventListener("click", () => {
     const id = Number(btn.dataset.quantityIncrease || btn.dataset.quantityDecrease);
@@ -267,7 +202,6 @@ function bindInventoryDelete() {
     }
     showToast(`${item.material}: quantity ${item.quantity}.`);
   }));
->>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 }
 function addInventory(event) {
   event.preventDefault();
