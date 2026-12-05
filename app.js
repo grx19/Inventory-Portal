@@ -1,4 +1,5 @@
 const STORAGE_KEY = "jt_operations_portal_v1";
+<<<<<<< HEAD
 const SUPABASE_URL = "https://supabase.com/dashboard/project/wkbslibefpxfdmgosisd/settings/api-keys";
 const SUPABASE_KEY = "sb_publishable_Cff_5gsJ1Cafxc74mfQ_EQ_aEvgj4H4";
 const db = window.supabase.createClient(
@@ -7,6 +8,8 @@ const db = window.supabase.createClient(
   
   
 );
+=======
+>>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 const DEMO_USERS = [
   { username: "employee", password: "employee123", name: "employee", role: "employee" },
   { username: "employer", password: "admin123", name: "employer", role: "employer" }
@@ -23,6 +26,7 @@ const seedData = {
     { id: 3, order: "JT-10491", material: "Packaging Foam Sheet", size: "48 × 96 × 1 in", employee: "Sam Patel", status: "pending", created: "2026-12-04" }
   ]
 };
+<<<<<<< HEAD
 async function addMaterial() {
   const { data, error } = await db
     .from("inventory_items")
@@ -68,6 +72,8 @@ async function updateQuantity(id, quantity) {
   console.log("Quantity updated");
 }
 
+=======
+>>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 let state = loadState();
 let currentUser = null;
 let currentPage = "assignments";
@@ -210,7 +216,22 @@ function renderInventory() {
   bindInventoryDelete();
 }
 function inventoryRows(items) {
+<<<<<<< HEAD
   return items.length ? items.map(i=>`<tr><td class="material-name">${escapeHtml(i.material)}</td><td>${escapeHtml(i.size)}</td><td>${escapeHtml(i.location)}</td><td><strong>${escapeHtml(i.quantity)}</strong></td><td><span class="sub-cell">In stock</span></td><td><button class="action-btn delete-btn" data-delete-inventory="${i.id}">Delete</button></td></tr>`).join("") : `<tr><td colspan="6" class="table-empty">No matching inventory records found.</td></tr>`;
+=======
+  return items.length ? items.map(i=>`<tr>
+    <td class="material-name">${escapeHtml(i.material)}</td>
+    <td>${escapeHtml(i.size)}</td>
+    <td>${escapeHtml(i.location)}</td>
+    <td><div class="quantity-control">
+      <button class="quantity-btn" type="button" data-quantity-decrease="${i.id}" aria-label="Decrease ${escapeHtml(i.material)} quantity" ${Number(i.quantity)<=0?"disabled":""}>−</button>
+      <strong class="quantity-value">${escapeHtml(i.quantity)}</strong>
+      <button class="quantity-btn" type="button" data-quantity-increase="${i.id}" aria-label="Increase ${escapeHtml(i.material)} quantity">＋</button>
+    </div></td>
+    <td><span class="sub-cell">In stock</span></td>
+    <td><button class="action-btn delete-btn" data-delete-inventory="${i.id}">Delete</button></td>
+  </tr>`).join("") : `<tr><td colspan="6" class="table-empty">No matching inventory records found.</td></tr>`;
+>>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 }
 function bindInventoryDelete() {
   document.querySelectorAll("[data-delete-inventory]").forEach(btn => btn.addEventListener("click", () => {
@@ -223,6 +244,30 @@ function bindInventoryDelete() {
     renderInventory();
     showToast("Material deleted from inventory.");
   }));
+<<<<<<< HEAD
+=======
+
+  document.querySelectorAll("[data-quantity-increase], [data-quantity-decrease]").forEach(btn => btn.addEventListener("click", () => {
+    const id = Number(btn.dataset.quantityIncrease || btn.dataset.quantityDecrease);
+    const item = state.inventory.find(entry => entry.id === id);
+    if (!item) return;
+    const change = btn.hasAttribute("data-quantity-increase") ? 1 : -1;
+    item.quantity = Math.max(0, Number(item.quantity || 0) + change);
+    saveState();
+    const search = document.getElementById("inventorySearch")?.value || "";
+    renderInventory();
+    const searchInput = document.getElementById("inventorySearch");
+    if (searchInput) {
+      searchInput.value = search;
+      if (search) {
+        const q = search.toLowerCase();
+        document.getElementById("inventoryRows").innerHTML = inventoryRows(state.inventory.filter(i=>[i.material,i.size,i.location].some(v=>v.toLowerCase().includes(q))));
+        bindInventoryDelete();
+      }
+    }
+    showToast(`${item.material}: quantity ${item.quantity}.`);
+  }));
+>>>>>>> 46df0f2ca771868fc5b9a0afbf0d137f8b66cdba
 }
 function addInventory(event) {
   event.preventDefault();
