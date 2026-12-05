@@ -4,14 +4,8 @@ const SUPABASE_KEY = "sb_publishable_Cff_5gsJ1Cafxc74mfQ_EQ_aEvgj4H4";
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-      storage: window.localStorage
-    }
-  }
+  
+  
 );
 const DEMO_USERS = [
   { username: "employee", password: "employee123", name: "employee", role: "employee" },
